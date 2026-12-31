@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: acto
+
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/acto
+    username: acto
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6380
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
